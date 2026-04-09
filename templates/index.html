@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta ONPE por Excel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f5f7fb;
+        }
+
+        .box {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #0b57a4;
+        }
+
+        input,
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #0b57a4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .msg {
+            margin-top: 20px;
+            padding: 12px;
+            background: #eef4ff;
+            border-left: 4px solid #0b57a4;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>Consulta electoral ONPE por Excel</h1>
+        <p>Sube un archivo Excel con una columna llamada <strong>dni</strong>.</p>
+
+        <form action="/procesar" method="post" enctype="multipart/form-data">
+            <input type="file" name="archivo" accept=".xlsx,.xls" required>
+            <br>
+            <button type="submit">Procesar archivo</button>
+        </form>
+
+        {% if mensaje %}
+        <div class="msg">{{ mensaje }}</div>
+        {% endif %}
+
+        {% if archivo_salida %}
+        <div class="msg">
+            Archivo generado:
+            <a href="/descargar/{{ archivo_salida }}">Descargar resultado</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
